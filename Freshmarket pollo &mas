@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freshmarket Pollo & Más</title>
+<style>
+body{margin:0;font-family:Arial;background:#eef2f3}
+header{background:#2e7d32;color:#fff;text-align:center;padding:20px}
+nav{background:#1b5e20;padding:10px;text-align:center}
+nav a{color:#fff;margin:0 10px;text-decoration:none;font-weight:bold}
+.container{padding:20px}
+.productos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:#fff;padding:15px;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,0.1)}
+.btn{background:#2e7d32;color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer;margin-top:10px;width:100%}
+.btn:hover{background:#1b5e20}
+.carrito{position:fixed;right:10px;top:10px;background:#fff;padding:15px;border-radius:12px;width:260px;box-shadow:0 3px 10px rgba(0,0,0,0.2)}
+input{width:100%;padding:8px;margin:5px 0;border-radius:5px;border:1px solid #ccc}
+footer{background:#2e7d32;color:#fff;text-align:center;padding:10px;margin-top:20px}
+</style>
+</head>
+<body><header>
+<h1>Freshmarket Pollo & Más</h1>
+<p>Tienda en línea | Pedidos por WhatsApp</p>
+</header><nav>
+<a href="#">Inicio</a>
+<a href="#productos">Productos</a>
+</nav><div class="carrito">
+<h3>🛒 Pedido</h3>
+<ul id="lista"></ul>
+<p><strong>Total: $<span id="total">0</span></strong></p>
+<input type="text" id="nombre" placeholder="Tu nombre">
+<input type="text" id="direccion" placeholder="Dirección">
+<button class="btn" onclick="enviarWhats()">Confirmar pedido</button>
+</div><div class="container" id="productos">
+<h2>Productos</h2>
+<div class="productos"><div class="card">Muslo $70/kg<button class="btn" onclick="agregar('Muslo',70)">Agregar</button></div>
+<div class="card">Pierna $70/kg<button class="btn" onclick="agregar('Pierna',70)">Agregar</button></div>
+<div class="card">Patas $50/kg<button class="btn" onclick="agregar('Patas',50)">Agregar</button></div>
+<div class="card">Bistec puerco $120/kg<button class="btn" onclick="agregar('Bistec puerco',120)">Agregar</button></div>
+<div class="card">Costilla res $150/kg<button class="btn" onclick="agregar('Costilla res',150)">Agregar</button></div>
+<div class="card">Carne molida $150/kg<button class="btn" onclick="agregar('Carne molida',150)">Agregar</button></div>
+<div class="card">Cebolla $25/kg<button class="btn" onclick="agregar('Cebolla',25)">Agregar</button></div>
+<div class="card">Cilantro $10/kg<button class="btn" onclick="agregar('Cilantro',10)">Agregar</button></div>
+<div class="card">Jitomate<button class="btn" onclick="agregar('Jitomate',30)">Agregar</button></div>
+<div class="card">Aguacate<button class="btn" onclick="agregar('Aguacate',60)">Agregar</button></div>
+<div class="card">Harina 1kg $22<button class="btn" onclick="agregar('Harina',22)">Agregar</button></div>
+<div class="card">Azúcar 1kg $30<button class="btn" onclick="agregar('Azúcar',30)">Agregar</button></div>
+<div class="card">Mermelada $45<button class="btn" onclick="agregar('Mermelada',45)">Agregar</button></div></div>
+</div><footer>
+<p>© 2026 Freshmarket Pollo & Más</p>
+</footer><script>
+let total=0;
+let lista=[];
+
+function agregar(nombre,precio){
+lista.push(nombre+' $'+precio);
+total+=precio;
+actualizar();
+}
+
+function actualizar(){
+let ul=document.getElementById('lista');
+ul.innerHTML='';
+lista.forEach(item=>{
+let li=document.createElement('li');
+li.textContent=item;
+ul.appendChild(li);
+});
+document.getElementById('total').innerText=total;
+}
+
+function enviarWhats(){
+let nombre=document.getElementById('nombre').value;
+let direccion=document.getElementById('direccion').value;
+let mensaje='Pedido Freshmarket:%0A';
+mensaje+='Nombre: '+nombre+'%0A';
+mensaje+='Dirección: '+direccion+'%0A%0A';
+lista.forEach(item=>{mensaje+='- '+item+'%0A'});
+mensaje+='Total: $'+total;
+window.open('https://wa.me/5215500000000?text='+mensaje);
+}
+</script></body>
+</html>
